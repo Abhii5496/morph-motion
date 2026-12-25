@@ -43,3 +43,7 @@ These need Node.js 22 or newer and Chrome. Each one takes a page address.
 | `scripts/` | the tools above |
 
 Tested in Chrome only. Safari, Firefox and real phones have not been checked.
+
+## License
+
+[MIT](LICENSE)
