@@ -26,6 +26,7 @@ Each of these happened while building or testing the system.
 | Page tint does nothing | `body` or the section paints over it | Move the background to `html` |
 | Overlapping text layers sit side by side | The site sets `display` on the element | The effect sets its own grid inline (built in) |
 | Sticky card measures wrong | `offsetTop` of a sticky element includes its sticking | Add up the heights before it instead (as `stack` does) |
+| Swapped symbols overlap or stick out | They are wider than the letters whose space they use | Choose thin symbols for narrow letters after measuring them (`decode` does) |
 
 ## Performance
 

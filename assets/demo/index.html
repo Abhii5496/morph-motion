@@ -102,6 +102,8 @@ li:last-child .rail { display: none; }
 .slab { width: min(74vw, 420px); }
 .slab > div { height: min(50vh, 400px); border-radius: 24px; overflow: hidden; margin-bottom: 14px; }
 .slab .art { width: calc(100% + 100px); margin-left: -50px; }
+.ridge { min-height: 90vh; padding-top: 28vh; background: #fa5d1e; }
+.ridge.blocks { background: #0d2e30; color: #fff; }
 .bent { height: min(70vh, 560px); border-radius: 24px; overflow: hidden; }
 .work { margin-top: 40px; border-top: 1px solid currentColor; }
 .work a { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 16px 0; border-bottom: 1px solid currentColor; text-decoration: none; }
@@ -204,7 +206,10 @@ footer { position: relative; height: 420px; overflow: hidden; background: #0d2e3
 </div>
 <section id="deck"><h2 data-morph="words">A deck that builds itself.</h2><div class="deck morph-stack"><div data-stack-card style="background:#f5d451"><div><h3>Plan</h3><p>Each card slides over the one before.</p></div><div class="art a0 "></div></div><div data-stack-card style="background:#9de6ec"><div><h3>Shape</h3><p>The covered cards shrink and stay in view.</p></div><div class="art a1 "></div></div><div data-stack-card style="background:#c88afa"><div><h3>Build</h3><p>So the visitor can see how far along they are.</p></div><div class="art a2 "></div></div><div data-stack-card style="background:#a3f74e"><div><h3>Ship</h3><p>The last card finishes the deck.</p></div><div class="art a3 "></div></div></div></section>
 <div class="morph-pin" id="spot"><div class="morph-pin-screen spot"><ul data-spot-list><li data-spot>Draw the outline</li><li data-spot>Choose the light</li><li data-spot>Mix the colours</li><li data-spot>Frame the result</li></ul><div class="views" aria-hidden="true"><div data-spot-view><div class="art a4 "></div></div><div data-spot-view><div class="art a5 "></div></div><div data-spot-view><div class="art a6 "></div></div><div data-spot-view><div class="art a7 "></div></div></div></div></div>
+<section><h2 data-morph="decode" style="max-width:18ch">Symbols settle into words from left to right.</h2></section>
 <section><h2 data-morph="lines" style="max-width:24ch">Whole lines climb from behind their own edge, one after the other, and <a href="#deck">links</a> stay links.</h2></section>
+<section class="ridge" id="ridge" data-morph="ridge"><h2 data-morph="words">An uneven edge that flattens as it arrives.</h2></section>
+<section class="ridge blocks" data-morph="ridge" data-blocks="28"><h2 data-morph="words">The same edge, cut from blocks.</h2></section>
 <div class="morph-pin" id="side"><div class="morph-pin-screen aside"><h2>Scroll down, move across.</h2><div class="rowx" data-side-row><article class="slab"><div><div data-side-drift="50" class="art a0 "></div></div><h3>Morning</h3></article><article class="slab"><div><div data-side-drift="50" class="art a1 "></div></div><h3>Harbour</h3></article><article class="slab"><div><div data-side-drift="50" class="art a2 "></div></div><h3>Dusk</h3></article><article class="slab"><div><div data-side-drift="50" class="art a3 "></div></div><h3>Meadow</h3></article><article class="slab"><div><div data-side-drift="50" class="art a5 "></div></div><h3>Ember</h3></article><article class="slab"><div><div data-side-drift="50" class="art a6 "></div></div><h3>Night</h3></article></div></div></div>
 <div class="morph-cover" id="pair"><section class="under" data-cover-under><h2>This section steps back</h2></section><section class="over" data-cover-over><h2>while this one slides over it.</h2></section></div>
 <section id="work" data-tint="#0d2e30" data-tint-ink="#ffffff">

@@ -78,12 +78,14 @@ The first script belongs in `<head>`: it hides animated elements before first pa
 |---|---|---|
 | Headings | `words` | words arrive in reading order |
 | One huge short title | `letters` | letters climb from behind an edge |
+| Short title or label of a technical brand | `decode` | digits settle into words, like data being read |
 | Large text of two to four lines | `lines` | each line climbs from behind its own edge |
 | A statement worth reading slowly | `read` | words light up at scrolling speed |
 | Statistics | `count` | numbers run up to their value |
 | Paragraphs, buttons | `rise` | quiet support for the heading |
 | Coloured section or banner | `panel` | a small shape becomes the section |
 | Full-width dark section | `widen` | rounded card meets the screen edges |
+| Section with its own strong colour | `ridge` | an uneven or blocky edge flattens as the section arrives |
 | Big product visual | `stage` | full-bleed picture settles into its frame |
 | 3 cards | `deal` | dealt from one stack |
 | Photo group | `photo` | fans out while each picture zooms the other way |
@@ -121,7 +123,7 @@ Markup and options for all of these: `references/effects.md`.
 - **No bounce on scroll.** Scroll-linked motion settles flat. Save a slight bounce (0.12 to 0.22) for things the visitor pressed or threw.
 - **Lead and trail.** When something moves, let its front edge go first and its back edge catch up. This is what makes a highlight feel liquid instead of sliding.
 - **Stagger by lag, not delay.** On scroll, offset items within the same phase so they still reverse together. Use time delays only for page load.
-- **Pick, do not pile up.** Use `letters` once or twice per page, `read` once, and either `bend` or `tint` as the page-wide mood. Everything at once reads as a demo.
+- **Pick, do not pile up.** Use `letters` once or twice per page, `read` and `decode` once, and either `bend` or `tint` as the page-wide mood. Everything at once reads as a demo.
 - **Vary the entrance.** If every section uses the same rise, the page feels like a template. If every element does something different, it feels like noise. Repeat text effects, vary the shapes.
 
 Timing: page-load arrivals about 1s, state changes 0.45 to 0.6s, large scenes 0.85 to 1.2s, list lag 0.03 to 0.08.

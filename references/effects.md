@@ -12,6 +12,7 @@ Add `data-morph="name"` and call `start()` once.
 |---|---|---|---|
 | `words` | .98 .72 / .12 0 | `data-spread` .55, `data-lift` .7 | Splits text into words. Links, bold text and nested effects survive. Add `data-whole` to move an inline element as one piece |
 | `letters` | .95 .6 / .14 0 | `data-spread` .6 | Letters climb out from behind an edge. For short, large, plain-text titles. Titles with links or bold parts, and joined scripts such as Arabic, use `words` automatically |
+| `decode` | .95 .6 / .14 0 | `data-spread` .65, `data-changes` 6 | Each letter shows changing digits and signs, then settles from left to right. The real letters hold the space, so nothing shifts. Short plain-text titles and labels only; titles with links or bold parts, and joined scripts, use `words` automatically |
 | `lines` | .95 .62 / .14 0 | `data-spread` .45 | Whole lines climb from behind their own edge without fading. Two to four lines of medium or large text. Links and bold survive; regroups when the text wraps differently |
 | `read` | .82 .5, no exit | `data-dim` .28, `data-soft` 5 words | Words light up in reading order. One paragraph of 15 to 40 words, large type |
 | `count` | .95 .6, no exit | none | Counts up to the number in the markup and keeps its signs and separators. Text with two numbers, like 24/7, stays as it is |
@@ -22,6 +23,7 @@ Add `data-morph="name"` and call `start()` once.
 | `deal` | 1 .6 / .32 .04 | none | Put it on siblings; position in the row sets its path |
 | `board` | 1.34 .7 | `data-x` 26 vw, `data-y` 34 vh | Siblings alternate left and right |
 | `widen` | 1 .4 | `data-side`, `data-radius` | Wrap the full-width section |
+| `ridge` | 1 .3 | `data-cut` "0.2 1 0.35 0.75 0", `data-depth` 18 (% of screen height), `data-blocks` 0 | The section's top edge arrives uneven and flattens. `data-cut` lists how deep each point is, from left to right; two values make a slant, such as "1 0". `data-blocks="28"` cuts the same line from small blocks. Needs its own background, and top padding larger than the depth so no words are cut. The gaps show the page background; to show the section above instead, add a negative `margin-top` and give that section the same amount of extra bottom padding |
 | `stage` | 1 .12 | `data-side`, `data-bottom`, `data-radius` | First child is the surface. Clip sideways overflow on an ancestor |
 | `marker` | .92 .6 / .2 .04 | none | Square dot turns into a circle |
 | `line` | .62 .55 | `data-across` | Draws downward, or rightward with `data-across` |

@@ -45,6 +45,28 @@
   clip-path: inset(-0.12em -0.1em -0.2em);
 }
 
+.morph-decode-word,
+.morph-decode-letter {
+  display: inline-block;
+}
+
+.morph-decode-letter {
+  position: relative;
+}
+
+.morph-decode-letter[data-sign] {
+  -webkit-text-fill-color: transparent;
+}
+
+.morph-decode-letter[data-sign]::after {
+  content: attr(data-sign);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-content: center;
+  -webkit-text-fill-color: currentColor;
+}
+
 .morph-count {
   display: inline-grid;
   font-variant-numeric: tabular-nums;

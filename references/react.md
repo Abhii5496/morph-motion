@@ -14,7 +14,7 @@ In Next.js, read the project's own version docs before touching layouts or scrip
 | `WidenPanel` | card grows to the screen edges |
 | `GrowingPill`, `GrowingBars` | inline shapes in a heading |
 | `FlowingWords text` | time-based words for changing content; give it a `key` per text |
-| `MorphText effect="letters" text as` | also `lines`, `read`, `count` and `type`; takes plain text, follows window scroll only |
+| `MorphText effect="letters" text as` | also `decode`, `lines`, `read`, `count` and `type`; takes plain text, follows window scroll only |
 | `MorphMenu links renderLink` | hamburger that becomes the menu; use `renderLink` for the router's link |
 | `useFlowMarker` + `FlowMarker` | fluid highlight for any vertical list |
 | `SlidingPills` | filter tabs with one moving background |

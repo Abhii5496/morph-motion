@@ -88,7 +88,7 @@ export function MorphText({
   className,
   options,
 }: {
-  effect: "letters" | "lines" | "read" | "count" | "type"
+  effect: "letters" | "decode" | "lines" | "read" | "count" | "type"
   text: string
   as?: ElementType
   className?: string

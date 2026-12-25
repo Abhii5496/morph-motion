@@ -332,6 +332,65 @@ var letters = (element, read) => {
     }
   };
 };
+var SIGNS = "0123456789+=*";
+var THIN_SIGNS = "-:;!|";
+var decode = (element, read) => {
+  const text = element.textContent ?? "";
+  if (element.childElementCount || JOINED.test(text)) {
+    return words(element, read);
+  }
+  const spread = read.number("spread", 0.65);
+  const changes = Math.max(1, read.number("changes", 6));
+  const pieces = [];
+  const quiet = document.createElement("span");
+  const shown = document.createElement("span");
+  quiet.className = "morph-quiet";
+  quiet.textContent = text;
+  shown.setAttribute("aria-hidden", "true");
+  text.trim().split(/\s+/).forEach((word, index) => {
+    if (index) shown.append(" ");
+    const holder = document.createElement("span");
+    holder.className = "morph-decode-word";
+    graphemes(word).forEach((letter) => {
+      const piece = document.createElement("span");
+      piece.className = "morph-decode-letter";
+      piece.textContent = letter;
+      pieces.push(piece);
+      holder.append(piece);
+    });
+    shown.append(holder);
+  });
+  element.replaceChildren(quiet, shown);
+  const final = Math.max(1, pieces.length - 1);
+  let signs = pieces.map(() => SIGNS);
+  return {
+    kind: "phase",
+    enter: [0.95, 0.6],
+    exit: [0.14, 0],
+    measure: () => {
+      const size = parseFloat(getComputedStyle(element).fontSize) || 16;
+      signs = pieces.map(
+        (piece) => piece.offsetWidth < size * 0.5 ? THIN_SIGNS : SIGNS
+      );
+    },
+    render: (phase, calm) => {
+      pieces.forEach((piece, index) => {
+        const away = Math.abs(staggered(phase, index / final * spread));
+        const arrived = 1 - away;
+        piece.style.opacity = String(calm ? arrived : between(arrived, 0, 0.3));
+        if (calm || away < 0.35) {
+          delete piece.dataset.sign;
+          return;
+        }
+        const turn = index * 7 + Math.floor(arrived * changes) * 5;
+        piece.dataset.sign = signs[index][turn % signs[index].length];
+      });
+    },
+    dispose: () => {
+      element.textContent = text;
+    }
+  };
+};
 var lines = (element, read) => {
   const original = element.innerHTML;
   const pieces = splitWords(element);
@@ -513,6 +572,51 @@ var widen = (element, read) => {
     }
   };
 };
+var ridge = (element, read) => {
+  const cuts = read.list("cut", [0.2, 1, 0.35, 0.75, 0]);
+  const blocks = Math.round(clamp(read.number("blocks", 0), 0, 60));
+  const share = read.number("depth", 18);
+  const height = (place) => {
+    const spot = clamp(place) * (cuts.length - 1);
+    const index = Math.min(cuts.length - 2, Math.floor(spot));
+    return cuts.length < 2 ? cuts[0] : mix(cuts[index], cuts[index + 1], spot - index);
+  };
+  const corners = blocks ? Array.from({ length: blocks }, (_, index) => {
+    const uneven = index * 37 % 11 / 10 - 0.5;
+    const depth = clamp(height((index + 0.5) / blocks) + uneven * 0.35);
+    return [index / blocks, (index + 1) / blocks].map((x) => ({
+      x,
+      depth: Math.round(depth * 8) / 8,
+      lag: index * 5 % 7 / 20
+    }));
+  }).flat() : cuts.map((depth, index) => ({
+    x: index / Math.max(1, cuts.length - 1),
+    depth,
+    lag: index % 3 * 0.12
+  }));
+  let reach = 0;
+  return {
+    kind: "scrub",
+    enter: [1, 0.3],
+    measure: () => {
+      reach = Math.min(
+        window.innerHeight * share / 100,
+        element.offsetHeight / 2
+      );
+    },
+    render: (value, calm) => {
+      if (calm || value > 0.999) {
+        element.style.clipPath = "none";
+        return;
+      }
+      const top = corners.map(({ x, depth, lag }) => {
+        const left = -staggered(clamp(value) - 1, lag);
+        return `${(x * 100).toFixed(3)}% ${(depth * reach * left).toFixed(2)}px`;
+      });
+      element.style.clipPath = `polygon(${top.join(", ")}, 100% 100%, 0% 100%)`;
+    }
+  };
+};
 var board = (element, read) => {
   const siblings = Array.from(element.parentElement?.children ?? []);
   const side = siblings.indexOf(element) % 2 === 0 ? -1 : 1;
@@ -683,12 +787,14 @@ var effects = {
   photo,
   words,
   letters,
+  decode,
   lines,
   read: readAlong,
   count,
   panel,
   deal,
   widen,
+  ridge,
   board,
   marker,
   line,
