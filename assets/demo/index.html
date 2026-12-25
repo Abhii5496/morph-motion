@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morph motion demo</title>
+<script>document.documentElement.classList.add("morph-js")</script>
+<link rel="stylesheet" href="../morph.css">
+<link rel="stylesheet" href="../morph-pages.css">
+<style>
+.a0{--p:#f5d451;--q:#fa5d1e}.a1{--p:#9de6ec;--q:#0c324f}.a2{--p:#c88afa;--q:#a3349b}.a3{--p:#5cf03a;--q:#0a6630}.a4{--p:#f9ebfa;--q:#c88afa}.a5{--p:#fa5d1e;--q:#a3349b}.a6{--p:#0c324f;--q:#9de6ec}.a7{--p:#a3f74e;--q:#00b72b}
+* { box-sizing: border-box; }
+html { background: #f5f5f4; color: #0d2e30; }
+body { margin: 0; font: 500 17px/1.45 system-ui, sans-serif; }
+main { overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { letter-spacing: -0.025em; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 6vw, 5rem); max-width: 14ch; }
+h2 { font-size: clamp(1.9rem, 4vw, 3.4rem); max-width: 18ch; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+section, header { padding: 90px max(20px, calc(50vw - 600px)); }
+.art { width: 100%; height: 100%; min-height: 100%; background: radial-gradient(circle at 72% 26%, #fff 0 9%, transparent 9.5%), radial-gradient(circle at 24% 108%, var(--q) 0 48%, transparent 48.5%), linear-gradient(160deg, var(--p), color-mix(in srgb, var(--p), var(--q) 45%)); }
+.top { position: fixed; inset: 16px 20px auto auto; z-index: 90; }
+.bar { position: fixed; inset: 0 0 auto; z-index: 91; height: 5px; background: #00b72b; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 99px; background: #0d2e30; color: #fff; text-decoration: none; }
+.hero { min-height: 100vh; padding-top: 130px; display: grid; gap: 28px; align-content: start; }
+.tag { position: absolute; inset: auto 16px 16px; padding: 12px 16px; border-radius: 16px; background: #fff; }
+.panel { display: grid; gap: 24px; padding: clamp(28px, 6vw, 72px); border-radius: 35px; background: #f5d451; }
+.dark { background: #0d2e30; color: #fff; text-align: center; display: grid; gap: 28px; justify-items: center; }
+.pill { border-radius: 16px; background: #f5d451; color: #0d2e30; }
+.pill > span { padding: 0.5em 1em; font-size: 0.32em; line-height: 1; letter-spacing: 0; }
+.stage { width: min(100%, 900px); aspect-ratio: 16 / 9; }
+.stage > div { height: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 10px; background: #081d1f; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; margin-top: 40px; }
+.card { padding: 24px; border-radius: 24px; background: #fff; }
+.card .art { height: 130px; min-height: 0; border-radius: 14px; margin-bottom: 16px; }
+.fan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.photo { aspect-ratio: 3 / 4; border-radius: 18px; }
+.screen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; padding: 30px 20px; }
+.room { width: min(100%, 700px); height: clamp(220px, calc(100vh - 380px), 460px); display: grid; place-items: center; }
+.frame { overflow: hidden; border-radius: 26px; }
+.seg { position: relative; display: grid; grid-template-columns: repeat(3, 96px); padding: 4px; border-radius: 99px; background: #fff; }
+.seg button { position: relative; height: 44px; border: 0; background: none; transition: color 0.2s; }
+.seg button[aria-pressed="true"] { color: #fff; }
+.seg > span { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 96px; border-radius: 99px; background: #0d2e30; }
+.travel { position: relative; }
+.travel > section { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; min-height: 90vh; }
+.from { width: 260px; height: 260px; border-radius: 50%; overflow: hidden; justify-self: end; }
+.to { width: 340px; height: 420px; border-radius: 28px; overflow: hidden; }
+ol { list-style: none; margin: 40px 0 0; padding: 0; }
+li { position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 20px; padding-bottom: 64px; }
+.dot { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #c88afa; font-size: 22px; }
+.rail { position: absolute; left: 26px; top: 56px; bottom: 0; width: 4px; background: #c88afa; }
+li:last-child .rail { display: none; }
+.pilecard { background: #e6e6e3; border-radius: 30px; }
+.dock { position: relative; width: min(440px, 90vw); padding: 40px; text-align: center; }
+.folder { position: relative; width: 220px; height: 160px; margin: 0 auto 26px; }
+.back { position: absolute; inset: 0; border-radius: 14px; background: #00b72b; }
+.flap { position: absolute; inset: 20% 0 0; border-radius: 14px; background: linear-gradient(#a3f58d, #5cf03a); }
+.show { position: relative; width: min(100%, 420px); aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; }
+.dots { display: flex; gap: 6px; align-items: center; margin-top: 16px; }
+.dots [data-show-dot] { width: 26px; height: 26px; border: 8px solid transparent; border-radius: 99px; background: #0d2e30 content-box; background-clip: padding-box; opacity: 0.4; transition: width 0.5s; }
+.dots [aria-pressed="true"] { width: 48px; opacity: 1; }
+.picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 30px; margin-top: 36px; }
+.target { position: relative; height: 380px; border-radius: 22px; overflow: visible; }
+.target > .art { border-radius: 22px; }
+.list { display: grid; align-content: start; gap: 6px; --morph-follow: #fff; }
+.list button { display: flex; gap: 14px; align-items: center; padding: 10px 14px; border: 0; background: none; text-align: left; }
+.thumb { width: 44px; height: 44px; border-radius: 9px; overflow: hidden; }
+.island { position: fixed; inset: auto 0 24px; z-index: 80; display: flex; justify-content: center; pointer-events: none; }
+.island > * { pointer-events: auto; }
+.ship { background: #081d1f; color: #fff; box-shadow: 0 14px 40px rgb(0 0 0 / 0.25); overflow: visible; }
+.ship[data-shown="hello"] { background: #fff; color: #0d2e30; }
+.ship [data-face="hello"] { padding: 14px 26px; }
+.ship nav { display: flex; gap: 26px; padding: 8px; }
+.ship nav button { height: 40px; padding: 0 16px; border: 0; border-radius: 99px; background: #123336; }
+.ship nav [aria-current] { background: #fff; color: #0d2e30; }
+.menu a { display: block; padding: 12px 16px; border-radius: 16px; font-size: 19px; text-decoration: none; }
+.wide { max-width: none; font-size: clamp(3rem, 12.5vw, 11rem); letter-spacing: -0.04em; line-height: 0.95; }
+.read { max-width: 24ch; font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.2; letter-spacing: -0.02em; }
+.stats { display: flex; flex-wrap: wrap; gap: 30px 70px; margin-top: 50px; }
+.stats strong { display: block; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.03em; }
+.open { display: grid; place-items: center; overflow: clip; }
+.open h2 { max-width: none; font-size: clamp(2rem, 7vw, 6rem); white-space: nowrap; }
+.slot { width: 1.5em; height: 1.05em; margin: 0 0.18em; border-radius: 0.22em; }
+.story { display: grid; gap: 10px; max-width: 34ch; margin-top: 24px; text-align: center; }
+[data-pinned] .story { position: absolute; inset: auto 24px 12vh; margin: 0 auto; }
+.deck { width: min(100%, 900px); margin: 60px auto 0; }
+.deck > div { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; min-height: 380px; padding: 36px; border-radius: 30px; }
+.deck .art { min-height: 300px; border-radius: 18px; }
+.under { min-height: 100vh; display: grid; place-content: center; background: #9de6ec; text-align: center; }
+.over { min-height: 90vh; display: grid; place-content: center; justify-items: center; background: #a3349b; color: #fff; text-align: center; }
+.spot { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; padding: 0 max(20px, calc(50vw - 600px)); overflow: clip; }
+.spot ul { list-style: none; margin: 0; padding: 0; }
+.spot li { display: block; padding: 10px 0; font-size: clamp(1.5rem, 3.4vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; }
+.views { position: relative; aspect-ratio: 4 / 5; max-height: 70vh; border-radius: 28px; overflow: hidden; }
+@media (max-width: 760px) { .deck > div { grid-template-columns: 1fr; min-height: 0; padding: 24px; } .deck .art { min-height: 150px; } .spot { grid-template-columns: 1fr; gap: 72px; align-content: center; } .views { aspect-ratio: 3 / 2; order: -1; z-index: 1; } }
+.aside { display: grid; align-content: center; gap: 30px; overflow: clip; padding: 60px 0; }
+.aside h2 { padding: 0 max(20px, calc(50vw - 600px)); }
+.rowx { gap: 24px; padding: 0 max(20px, calc(50vw - 600px)); }
+.slab { width: min(74vw, 420px); }
+.slab > div { height: min(50vh, 400px); border-radius: 24px; overflow: hidden; margin-bottom: 14px; }
+.slab .art { width: calc(100% + 100px); margin-left: -50px; }
+.bent { height: min(70vh, 560px); border-radius: 24px; overflow: hidden; }
+.work { margin-top: 40px; border-top: 1px solid currentColor; }
+.work a { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 16px 0; border-bottom: 1px solid currentColor; text-decoration: none; }
+.work strong { font-size: clamp(2rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -0.03em; }
+footer { position: relative; height: 420px; overflow: hidden; background: #0d2e30; clip-path: polygon(0 110px, 100% 0, 100% 100%, 0 100%); }
+.stripes { position: absolute; inset: 0 -160px; display: grid; grid-template-columns: repeat(5, 1fr); transform: skewX(-12deg); }
+@media (max-width: 760px) { .travel > section { grid-template-columns: 1fr; min-height: 0; } .from { justify-self: start; } .to { width: 100%; } .ship nav { gap: 8px; } .ship nav button { padding: 0 12px; } }
+</style>
+</head>
+<body>
+<main>
+<div class="morph-tear" id="cover"></div>
+<div class="bar" data-morph="progress" aria-hidden="true"></div>
+<div class="top">
+  <div class="morph-menu" id="menu">
+    <div class="morph-menu-shade" data-menu-shade></div>
+    <div class="morph-menu-card" data-menu-card>
+      <nav class="morph-menu-body" data-menu-body aria-label="Demo">
+        <div class="menu" id="links">
+          <a data-menu-item href="#panels">Panels</a>
+          <a data-menu-item href="#shapes">Shapes</a>
+          <a data-menu-item href="#pile">Pile</a>
+          <a data-menu-item href="#show">Slideshow</a>
+          <a data-menu-item href="#big">Big type</a>
+        </div>
+      </nav>
+    </div>
+    <button type="button" class="morph-menu-button" data-menu-button><span></span><span></span><span></span></button>
+  </div>
+</div>
+<header class="hero" id="hero">
+  <h1 data-morph="words">Shapes that become other shapes.</h1>
+  <p data-morph="rise" data-delay="0.25"><a class="btn morph-button" href="#panels">See the effects</a></p>
+  <div data-morph="rise" data-scale data-delay="0.2" data-distance="56">
+    <div class="morph-cylinder" id="cylinder" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Cards, use the arrow keys"><article data-slide aria-label="Card 1"><div class="art a0 "></div><div data-slide-detail class="tag"><a href="#shapes">Card 1</a></div></article><article data-slide aria-label="Card 2"><div class="art a1 "></div><div data-slide-detail class="tag"><a href="#shapes">Card 2</a></div></article><article data-slide aria-label="Card 3"><div class="art a2 "></div><div data-slide-detail class="tag"><a href="#shapes">Card 3</a></div></article><article data-slide aria-label="Card 4"><div class="art a3 "></div><div data-slide-detail class="tag"><a href="#shapes">Card 4</a></div></article><article data-slide aria-label="Card 5"><div class="art a4 "></div><div data-slide-detail class="tag"><a href="#shapes">Card 5</a></div></article></div>
+    <button type="button" data-carousel-pause>Pause</button>
+  </div>
+</header>
+<section id="panels">
+  <div class="panel" data-morph="panel">
+    <h2 data-morph="words">This panel opened from a small pill.</h2>
+    <p data-morph="type">And this sentence types itself once you reach it.</p>
+  </div>
+  <div class="row"><div class="card" data-morph="deal"><h3>Clothing</h3><p>Dealt from one stack, then laid out in a row.</p></div><div class="card" data-morph="deal"><h3>Background</h3><p>Dealt from one stack, then laid out in a row.</p></div><div class="card" data-morph="deal"><h3>Light</h3><p>Dealt from one stack, then laid out in a row.</p></div></div>
+</section>
+<div data-morph="widen">
+  <section class="dark">
+    <h2 data-morph="words">One <span class="pill" data-morph="pill" aria-hidden="true"><span>1,000 credits</span></span> home for all of it</h2>
+    <div class="stage" data-morph="stage"><div><div class="art a0 "></div><div class="art a1 "></div><div class="art a2 "></div><div class="art a3 "></div></div></div>
+  </section>
+</div>
+<section>
+  <h2 data-morph="words">Photos fan out from the middle.</h2>
+  <div class="fan"><div class="photo" data-morph="photo" data-x="106" data-y="4" data-rotate="-11"><div class="art a0 "></div></div><div class="photo" data-morph="photo" data-x="0" data-y="4" data-rotate="0"><div class="art a1 "></div></div><div class="photo" data-morph="photo" data-x="-106" data-y="4" data-rotate="11"><div class="art a2 "></div></div></div>
+  <div class="row"><div class="card" data-morph="board"><div class="art a0 "></div><h3>Realistic</h3></div><div class="card" data-morph="board"><div class="art a1 "></div><h3>Illustrated</h3></div><div class="card" data-morph="board"><div class="art a2 "></div><h3>Food</h3></div><div class="card" data-morph="board"><div class="art a3 "></div><h3>Landscapes</h3></div></div>
+</section>
+<div class="morph-pin" id="shapes">
+  <div class="morph-pin-screen screen">
+    <h2>Shaped for wherever it goes.</h2>
+    <div class="room" data-shape-room><div class="frame" data-shape-frame><div class="art a2 "></div></div></div>
+    <div class="seg" role="group" aria-label="Shape"><span data-shape-marker aria-hidden="true"></span>
+      <button type="button" data-shape-ratio="1.78" data-shape-width="680">Wide</button>
+      <button type="button" data-shape-ratio="1" data-shape-width="440">Square</button>
+      <button type="button" data-shape-ratio="0.8" data-shape-width="380">Portrait</button>
+    </div>
+  </div>
+</div>
+<div class="travel" id="travel">
+  <section><h2 data-morph="words">One picture leaves this section</h2><div class="from" data-travel-from><div class="art a5 "></div></div></section>
+  <section><div class="to" data-travel-to><div class="art a5 "></div></div><h2 data-morph="words">and lands in this one.</h2></section>
+</div>
+<section><h2 data-morph="words">Steps that draw themselves.</h2><ol><li><span class="rail" data-morph="line" data-track="li"></span><span class="dot" data-morph="marker" data-track="li">1</span><div><h3 data-morph="words">Write a sentence</h3><p data-morph="rise" data-distance="18">Small shapes turn into numbered circles while a line draws down.</p></div></li><li><span class="rail" data-morph="line" data-track="li"></span><span class="dot" data-morph="marker" data-track="li">2</span><div><h3 data-morph="words">Pick a shape</h3><p data-morph="rise" data-distance="18">Small shapes turn into numbered circles while a line draws down.</p></div></li><li><span class="rail" data-morph="line" data-track="li"></span><span class="dot" data-morph="marker" data-track="li">3</span><div><h3 data-morph="words">Keep the result</h3><p data-morph="rise" data-distance="18">Small shapes turn into numbered circles while a line draws down.</p></div></li></ol></section>
+<div class="morph-pile" id="pile">
+  <div data-pile-stage><div data-pile-tile="1"><div class="art a0 "></div></div><div data-pile-tile="0.97"><div class="art a1 "></div></div><div data-pile-tile="1.25"><div class="art a2 "></div></div><div data-pile-tile="0.8"><div class="art a3 "></div></div><div data-pile-tile="0.82"><div class="art a4 "></div></div><div data-pile-tile="0.93"><div class="art a5 "></div></div><div data-pile-tile="0.8"><div class="art a6 "></div></div><div data-pile-tile="1"><div class="art a7 "></div></div><div data-pile-tile="1.16"><div class="art a0 "></div></div><div data-pile-tile="0.83"><div class="art a1 "></div></div><div data-pile-tile="0.96"><div class="art a2 "></div></div><div data-pile-tile="0.79"><div class="art a3 "></div></div>
+    <div class="dock"><div class="pilecard" data-pile-card></div>
+      <div class="folder" data-pile-target><div class="back" data-pile-ride="back"></div><div data-pile-ride="front" style="position:absolute;inset:0"><div class="flap" data-pile-flap></div></div></div>
+      <h3 data-pile-ride="front">Everything ends up in one place.</h3>
+    </div>
+  </div>
+</div>
+<section id="show">
+  <h2 data-morph="words">Pictures open from their own dot.</h2>
+  <div style="margin-top:36px" id="slides"><div class="show"><div data-show-slide><div class="art a1 "></div></div><div data-show-slide><div class="art a5 "></div></div><div data-show-slide><div class="art a3 "></div></div><div data-show-slide><div class="art a2 "></div></div></div><div class="dots"><button type="button" data-show-dot aria-label="Show picture 1"></button><button type="button" data-show-dot aria-label="Show picture 2"></button><button type="button" data-show-dot aria-label="Show picture 3"></button><button type="button" data-show-dot aria-label="Show picture 4"></button><button type="button" data-show-pause>Pause</button></div></div>
+</section>
+<section id="pick">
+  <h2 data-morph="words">A thumbnail becomes the picture.</h2>
+  <div class="picker"><div class="target" id="target"><div class="art a0 "></div></div><div class="list" id="list"><button type="button" data-pick="0"><span class="thumb"><div class="art a0 "></div></span>Amber</button><button type="button" data-pick="2"><span class="thumb"><div class="art a2 "></div></span>Violet</button><button type="button" data-pick="3"><span class="thumb"><div class="art a3 "></div></span>Fern</button><button type="button" data-pick="6"><span class="thumb"><div class="art a6 "></div></span>Harbor</button></div></div>
+</section>
+<section id="big">
+  <h2 class="wide" data-morph="letters">Loud letters</h2>
+  <p class="read" data-morph="read" style="margin-top:60px">These words light up as you reach them, so a long thought is read at the speed of the scroll and never all at once.</p>
+  <div class="stats"><p><strong data-morph="count">1,250+</strong>pictures</p><p><strong data-morph="count">98%</strong>finished</p><p><strong data-morph="count">4.9</strong>rating</p></div>
+</section>
+<div class="morph-pin" id="open">
+  <div class="morph-pin-screen open">
+    <h2><span data-expand-before>Made</span><span class="slot" data-expand-slot></span><span data-expand-after>to grow</span></h2>
+    <div data-expand-picture><div class="art a1 "></div></div>
+    <div class="story"><h3 data-expand-story>The picture pushed the words apart.</h3><p data-expand-story>Then it became the whole screen.</p></div>
+  </div>
+</div>
+<section id="deck"><h2 data-morph="words">A deck that builds itself.</h2><div class="deck morph-stack"><div data-stack-card style="background:#f5d451"><div><h3>Plan</h3><p>Each card slides over the one before.</p></div><div class="art a0 "></div></div><div data-stack-card style="background:#9de6ec"><div><h3>Shape</h3><p>The covered cards shrink and stay in view.</p></div><div class="art a1 "></div></div><div data-stack-card style="background:#c88afa"><div><h3>Build</h3><p>So the visitor can see how far along they are.</p></div><div class="art a2 "></div></div><div data-stack-card style="background:#a3f74e"><div><h3>Ship</h3><p>The last card finishes the deck.</p></div><div class="art a3 "></div></div></div></section>
+<div class="morph-pin" id="spot"><div class="morph-pin-screen spot"><ul data-spot-list><li data-spot>Draw the outline</li><li data-spot>Choose the light</li><li data-spot>Mix the colours</li><li data-spot>Frame the result</li></ul><div class="views" aria-hidden="true"><div data-spot-view><div class="art a4 "></div></div><div data-spot-view><div class="art a5 "></div></div><div data-spot-view><div class="art a6 "></div></div><div data-spot-view><div class="art a7 "></div></div></div></div></div>
+<section><h2 data-morph="lines" style="max-width:24ch">Whole lines climb from behind their own edge, one after the other, and <a href="#deck">links</a> stay links.</h2></section>
+<div class="morph-pin" id="side"><div class="morph-pin-screen aside"><h2>Scroll down, move across.</h2><div class="rowx" data-side-row><article class="slab"><div><div data-side-drift="50" class="art a0 "></div></div><h3>Morning</h3></article><article class="slab"><div><div data-side-drift="50" class="art a1 "></div></div><h3>Harbour</h3></article><article class="slab"><div><div data-side-drift="50" class="art a2 "></div></div><h3>Dusk</h3></article><article class="slab"><div><div data-side-drift="50" class="art a3 "></div></div><h3>Meadow</h3></article><article class="slab"><div><div data-side-drift="50" class="art a5 "></div></div><h3>Ember</h3></article><article class="slab"><div><div data-side-drift="50" class="art a6 "></div></div><h3>Night</h3></article></div></div></div>
+<div class="morph-cover" id="pair"><section class="under" data-cover-under><h2>This section steps back</h2></section><section class="over" data-cover-over><h2>while this one slides over it.</h2></section></div>
+<section id="work" data-tint="#0d2e30" data-tint-ink="#ffffff">
+  <div class="bent" id="bent"><div class="art a5 "></div></div>
+  <div class="work" id="rows"><a data-preview-item href="next.html?amber"><strong style="view-transition-name: work-title">Amber</strong><span>Identity</span></a><a data-preview-item href="next.html?violet"><strong>Violet</strong><span>Campaign</span></a><a data-preview-item href="next.html?fern"><strong>Fern</strong><span>Website</span></a><a data-preview-item href="next.html?harbor"><strong>Harbor</strong><span>Film</span></a>
+    <div data-preview-card><div class="art a0 "></div><div class="art a2 "></div><div class="art a3 "></div><div class="art a6 "></div></div>
+  </div>
+</section>
+<footer id="end"><div class="stripes" data-morph="slide"><div style="background:#0c324f"></div><div style="background:#9de6ec"></div><div style="background:#a3349b"></div><div style="background:#f5d451"></div><div style="background:#fa5d1e"></div></div></footer>
+<div class="island"><div class="ship" id="ship">
+  <p data-face="hello">Scroll to explore</p>
+  <nav data-face="sections" class="morph-scrub" id="scrub" aria-label="Page sections" data-scrub-from="#hero" data-scrub-to="#end">
+    <button type="button" data-scrub-section="#panels">Panels</button>
+    <button type="button" data-scrub-section="#shapes">Shapes</button>
+    <button type="button" data-scrub-section="#pile">Pile</button>
+    <div data-scrub-marker><span data-scrub-label aria-hidden="true"></span></div>
+  </nav>
+</div></div>
+</main>
+<script src="../js/morph.global.js"></script>
+<script>
+const byId = (id) => document.getElementById(id)
+const motion = Morph.start(document, { hold: true })
+const carousel = Morph.cylinder(byId("cylinder"))
+Morph.shapes(byId("shapes"))
+Morph.traveller(byId("travel"))
+Morph.pile(byId("pile"))
+Morph.slideshow(byId("slides"))
+Morph.expand(byId("open"))
+Morph.stack(document.querySelector(".deck"))
+Morph.spotlight(byId("spot"))
+Morph.cover(byId("pair"))
+Morph.sideways(byId("side"))
+Morph.bend(byId("bent"))
+Morph.preview(byId("rows"))
+Morph.tint()
+Morph.menu(byId("menu"))
+Morph.follow(byId("links"))
+Morph.follow(byId("list"))
+const ship = Morph.surface(byId("ship"), "hello")
+Morph.scrubber(byId("scrub"))
+const face = () => ship.show(byId("hero").getBoundingClientRect().bottom > innerHeight * 0.5 ? "hello" : "sections")
+addEventListener("scroll", face, { passive: true })
+let undo = null
+byId("list").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-pick]")
+  if (!button) return
+  undo?.()
+  const target = byId("target")
+  const art = target.querySelector(".art")
+  undo = Morph.flyInto(button.querySelector(".thumb"), target, () => {
+    art.className = button.querySelector(".art").className
+  })
+})
+const quick = new URLSearchParams(location.search).has("nointro")
+if (quick) {
+  byId("cover").hidden = true
+  motion.release()
+} else {
+  Morph.tear(byId("cover"), { onOpening: motion.release })
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+::view-transition-old(root) {
+  animation: morph-page-leave 0.6s cubic-bezier(0.645, 0.045, 0.355, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: morph-page-arrive 0.6s cubic-bezier(0.645, 0.045, 0.355, 1) both;
+}
+
+@keyframes morph-page-leave {
+  to {
+    translate: 0 -8vh;
+    filter: brightness(0.7);
+  }
+}
+
+@keyframes morph-page-arrive {
+  from {
+    clip-path: inset(100% 0 0 round 35px 35px 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 round 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root.morph-respect-motion::view-transition-group(*),
+  :root.morph-respect-motion::view-transition-old(*),
+  :root.morph-respect-motion::view-transition-new(*) {
+    animation: none;
+  }
+}
