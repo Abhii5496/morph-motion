@@ -729,6 +729,73 @@ var stage = (element, read) => {
     }
   };
 };
+var grow = (element, read) => {
+  const share = read.number("size", 16);
+  const gap = read.number("gap", 20);
+  const corner = read.number("cornerRadius", 14);
+  const left = element.dataset.side === "left";
+  const given = element.dataset.enter !== void 0;
+  const inline = element.style.borderRadius;
+  let radius = 0;
+  let shift = { x: 0, y: 0, scale: 1 };
+  let shown = { value: 0, calm: false };
+  element.style.transformOrigin = "0 0";
+  element.style.overflow = "hidden";
+  const anchor = () => {
+    const chosen = element.dataset.from;
+    if (chosen) return document.querySelector(chosen);
+    const section = element.closest("section") ?? element;
+    return section.previousElementSibling;
+  };
+  const paint = () => {
+    const value = shown.calm ? 1 : clamp(shown.value);
+    if (value > 0.9995) {
+      put(element, { translate: "none", scale: "none", borderRadius: inline });
+      return;
+    }
+    const scale = mix(shift.scale, 1, value);
+    put(element, {
+      translate: `${(shift.x * (1 - value)).toFixed(2)}px ${(shift.y * (1 - value)).toFixed(2)}px`,
+      scale: scale.toFixed(5),
+      borderRadius: `${(mix(corner, radius, value) / scale).toFixed(2)}px`
+    });
+  };
+  const effect = {
+    kind: "scrub",
+    enter: [1, 0.1],
+    feel: { stiffness: 320, damping: 40 },
+    measure: () => {
+      const view = window.innerHeight;
+      const page = document.documentElement.clientWidth;
+      const own = boxWithin(element);
+      const source = anchor();
+      const from = source ? boxWithin(source) : { left: 0, top: own.top - view, width: page, height: view };
+      const bottom = from.top + from.height;
+      const width = Math.min(own.width, Math.max(120, page * share / 100));
+      const scale = width / Math.max(1, own.width);
+      const right = Math.min(page, from.left + from.width);
+      shift = {
+        scale,
+        x: (left ? Math.max(0, from.left) + gap : right - gap - width) - own.left,
+        y: bottom - gap - own.height * scale - own.top
+      };
+      element.style.borderRadius = inline;
+      radius = parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0;
+      if (!given) {
+        effect.enter = [
+          (own.top - Math.max(0, bottom - view)) / view,
+          Math.max(0.04, (1 - own.height / view) / 2)
+        ];
+      }
+      paint();
+    },
+    render: (value, calm) => {
+      shown = { value, calm };
+      paint();
+    }
+  };
+  return effect;
+};
 var type = (element, read) => {
   const text = element.textContent ?? "";
   const pace = read.number("pace", 34);
@@ -801,6 +868,7 @@ var effects = {
   slide,
   pill,
   stage,
+  grow,
   type,
   progress
 };

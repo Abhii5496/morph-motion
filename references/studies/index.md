@@ -25,6 +25,10 @@ One row per study. Status: `covered` (nothing new needed), `candidate` (has a mi
 | 2026-12-25 | [Two26 Studio](https://two26.studio/) ([note](2026-12-25-two26.md)) | road drawn by scrolling that opens each heading, cards leaning in from a window, logo that writes itself | `pill`, `read`, `lines` | `candidate` |
 | 2026-12-25 | [PDA Architecture](https://pda.archi/en) ([note](2026-12-25-pda.md)) | fixed caption line while photos pass, full-width photo shrinking into a list | `stage`, `pill`, `lines`, `spotlight` | `candidate` |
 | 2026-12-25 | [Monet 100](https://100yearsmonet.com/) ([note](2026-12-25-monet-100.md)) | loading number that becomes the headline; only the entrance was seen | `count` | `candidate` |
+| 2026-12-26 | [Oui Will](https://www.ouiwill.com/) ([note](2026-12-26-oui-will.md)) | corner film that grows into the showreel, ring of pictures that becomes the hero, rolling project counter | `lines`, `letters`, `photo` | `added` |
+| 2026-12-26 | [Garcy Studio](https://www.garcy.studio/) ([note](2026-12-26-garcy-studio.md)) | messages that stack up, photo gathering out of dots, ball that becomes the logo, project wall inside a dome | `pill`, `cylinder` | `candidate` |
+| 2026-12-26 | [Casa Momo](https://www.casamomo.at/) ([note](2026-12-26-casa-momo.md)) | name that parts while the film opens, objects flying past a still line | `panel`, `read`, `lines`, `tint` | `candidate` |
+| 2026-12-26 | [Kiss Branding](https://kissbranding.co.uk/) (no note) | blocks visits with a 403 page | none | `skipped` |
 
 ## Pick by section
 
@@ -39,6 +43,8 @@ Use this to build a page from several sites. Choose one row per section, mix the
 | Hero | huge name, small portrait that grows to fill the screen | Surya Aditya | `letters`, `expand` |
 | Hero | title lines part sideways as you leave | booleanSequence | `drift` |
 | Hero | full-screen film with tiny type at the edges | Herasymenko | plain layout, `lines` |
+| Opening | name parts and the film opens between its two words | Casa Momo | `panel` on load, parting to build |
+| Hero | small film in the corner grows into the next section | Oui Will | `grow` |
 | Statement, about | sentence lights up word by word | Baseline, booleanSequence | `read` |
 | Hero | one word of the headline runs between two still brackets | Premotio | `morph-marquee` inside the line, to build |
 | Statement, about | near-empty screen with one giant word | Fine Acts | `letters` |
@@ -57,6 +63,8 @@ Use this to build a page from several sites. Choose one row per section, mix the
 | Gallery, projects | column whose centre picture swells | Quynh Cao | to build |
 | Project to detail page | clicked title becomes the next page's heading | Surya Aditya | page to page |
 | Large photo | edges bow while moving | Surya Aditya | `bend` |
+| Reviews, proof | messages open one by one and older ones step back | Garcy Studio | to build |
+| Mood, brand story | objects fly past one still sentence | Casa Momo | `pinned`, objects to build |
 | Clients, partners | pinned colour screen that arrives sideways | Monument | `sideways` |
 | Clients, partners | very slow logo strip | Ethiack | `morph-marquee` |
 | Technical text | terminal typing | Ethiack | `type` |
@@ -86,8 +94,11 @@ Missing techniques, most reusable on ordinary sites first.
 10. **Stretched letters.** Letters rise 50% from 1.4 times their height, up to 928 ms. Seen on Premotio; Continuance squeezes a title from 4.5 times its width in 1,000 ms. Could be an option of `letters`.
 11. **Loader frame becomes the hero frame.** Four dots form a 196 px square, then stretch to 1024 x 282 px. Seen on Loopsii. Strong, but only for sites that want an intro.
 12. **Leaning cards.** A card arrives from scale 1.45, tilted 25 deg back and 16 deg sideways, while its window opens from 42.5% cut to full in about 1,250 ms. Seen on Two26 Studio; Loopsii tips its cards up in a similar way.
+13. **Messages that stack up.** Each new one opens from scale 0.015 in 560 ms; older ones step back 13.5 px and shrink 5.5%, in 520 ms. Seen on Garcy Studio. Suits reviews.
+14. **Objects past a still line.** Cut-out objects start tiny in the middle and drift outward past a pinned sentence, turning 2.5 to 6.25 deg. Seen on Casa Momo. Suits shops, hotels and food.
+15. **Name parts for the film.** Two words move apart while a film opens between them, cut 50% to 0 in 1,799 ms. Seen on Casa Momo. A load version of `expand`.
 
-Added on 2026-12-24 from this list: masked line rise (`lines`) and pinned sideways section (`sideways`). Added on 2026-12-25: text resolving from symbols (`decode`), after a second sighting on Continuance, and the uneven section edge (`ridge`), seen on Monument and The Content Architecture.
+Added on 2026-12-24 from this list: masked line rise (`lines`) and pinned sideways section (`sideways`). Added on 2026-12-25: text resolving from symbols (`decode`), after a second sighting on Continuance, and the uneven section edge (`ridge`), seen on Monument and The Content Architecture. Added on 2026-12-26: the corner film (`grow`), seen on Oui Will only but strong and simple to use under any hero.
 
 Smaller options for existing effects: moving grid lines between sections (Baseline); lean of -8 deg, text fade to 0.75 and tint for `stack` (Loopsii); a very slow 108 s pace for `morph-marquee` (Ethiack).
 

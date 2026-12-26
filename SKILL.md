@@ -87,6 +87,7 @@ The first script belongs in `<head>`: it hides animated elements before first pa
 | Full-width dark section | `widen` | rounded card meets the screen edges |
 | Section with its own strong colour | `ridge` | an uneven or blocky edge flattens as the section arrives |
 | Big product visual | `stage` | full-bleed picture settles into its frame |
+| Film or picture right below the hero | `grow` | waits small in the hero's corner, then takes its full place |
 | 3 cards | `deal` | dealt from one stack |
 | Photo group | `photo` | fans out while each picture zooms the other way |
 | Card grid | `board` | cards fly in from both sides |

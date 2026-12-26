@@ -29,6 +29,7 @@ Add `data-morph="name"` and call `start()` once.
 | `line` | .62 .55 | `data-across` | Draws downward, or rightward with `data-across` |
 | `slide` | full travel | `data-x` 11 (%) | For stripes and decoration |
 | `pill` | .86 .36 | none | Exactly one child holds the content. Use inside a `words` heading |
+| `grow` | measured, no exit | `data-from` (a selector, else the section above), `data-side="left"`, `data-size` 16 (% of page width, at least 120 px), `data-gap` 20, `data-corner-radius` 14 | Waits as a small card in the bottom corner of the section above, then grows into its own place as you scroll. For a film or picture under the hero. The move starts when the bottom of that section reaches the bottom of the screen and ends with the picture centred. Put it first in its section, do not clip that section, and keep words, buttons and fixed bars out of the corner it waits in, also on phones |
 | `type` | .95 .8 | `data-pace` 34 ms | Reserves its final size, plays once |
 | `progress` | whole page | none | Fixed bar at the top |
 
